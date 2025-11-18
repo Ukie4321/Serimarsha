@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romper el círculo (2024)</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" />
+</head>
+<body class="grey darken-4" style="background-color: #000 !important;">
+
+  <!-- HEADER: Poster + Judul -->
+  <div class="row bg-fondo">
+    <div class="col s3 m4 l2">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXg40Dgy2_9ZzexBghZwA8cbgd_xUyFi-GHG0DZ9KkfOeu5zMgd4rsKyA&s=10" alt="poster" class="responsive-img" />
+    </div>
+    <div class="col s9 m8 l10">
+      <h5 class="white-text" style="margin-top:10px;">Masha's Spooky Stories</h5>
+    </div>
+  </div>
+
+  <!-- SINOPSIS -->
+  <div class="container white-text">
+    <h6>SINOPSIS</h6>
+    <p class="grey-text text-lighten-1">
+      Masha menceritakan berbagai cerita yang menakutkan namun sebenarnya lucu.Cerita-cerita ini berfokus pada ketakutan umum pada anak-anak dan untuk membantu anak-anak mengatasi ketakutan mereka dengan cara yang menghibur dan mendidik.
+    </p>
+
+    <!-- DAFTAR EPISODE -->
+    <h6>DAFTAR EPISODE</h6>
+    <div class="episode-scroll-wrapper">
+      <div class="episode-scroll">
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/140ToRMXPVg8YeYPn9meUwv6cVsWM-Wpk/preview">Ep 1</a>
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/14E0koANHjI0vfslqpCUhgG2yplEuZNmP/preview">Ep 2</a>
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/10sF42l6vqFV4zAwMnfuFGiSNOtv6VNa4/preview">Ep 3</a>
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/14TU4RF7NdsGGaKYDGn4u5raktwgBmQsq/preview">Ep 4</a>
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/14Q81SlaZjLEkUPviaTQHEtUmDTxG0Dj2/preview">Ep 5</a>
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/14eMAJkMK4Q4Dv1Azr-pPbqYcutGB9YuV/preview">Ep 6</a>
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/14aKW53UjOB7uxyIuRzzNZDoOTaCMIjWk/preview">Ep 7</a>
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/14l9D95gKR7GUCFSC16fvUJhMRF8BA7uK/preview">Ep 8</a>
+        <a class="waves-effect blue btn episode-btn" data-link="https://drive.google.com/file/d/14g-2Du9lNsmt3RduFGZ2L_WtHSigRU3y/preview">Ep 9</a>
+        <!-- Tambah episode sesuai kebutuhan -->
+      </div>
+    </div>
+  </div>
+  
+  
+
+
+  
+
+  <!-- PLAYER MODAL -->
+  <div id="modal2" class="modal grey darken-4">
+    <div class="modal-content white-text">
+      <div class="iframe-container">
+        <iframe allowfullscreen class="responsive-iframe" frameborder="0" id="video-player" sandbox="allow-same-origin allow-scripts" scrolling="no" src="" style="border: none;" width="100%"></iframe>
+      </div>
+    </div>
+    <div class="modal-footer grey darken-4">
+      <a href="#!" class="modal-close waves-effect waves-green btn-flat white-text">MRZYB</a>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    M.AutoInit();
+    document.querySelectorAll('.episode-btn').forEach(function(btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.episode-btn').forEach(el => el.classList.remove('active-episode'));
+        btn.classList.add('active-episode');
+        document.getElementById('video-player').src = btn.getAttribute('data-link');
+        M.Modal.getInstance(document.getElementById('modal2')).open();
+      });
+    });
+  </script>
+
+  <!-- STYLE -->
+  <style>
+    .bg-fondo {
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+      padding-top: 150px;
+      position: relative;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .bg-fondo::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFnbBG1ibBd-SybZFmTXbIIepn2q0XUuawIlQ9NKligz_WdZBjPUaUugrf&s=10) no-repeat center center / cover;
+      z-index: -1;
+      opacity: .7;
+    }
+
+    .iframe-container {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .responsive-iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .episode-scroll-wrapper {
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .episode-scroll {
+      display: flex;
+      gap: 10px;
+    }
+
+    .episode-btn {
+      flex-shrink: 0;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .episode-btn.active-episode {
+      background-color: red !important;
+    }
+    
+    .telegram-float {
+  position: fixed;
+  width: 55px;
+  height: 55px;
+  bottom: 20px;
+  right: 20px;
+  background: #0088cc;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 9999;
+  padding: 10px;
+}
+
+.telegram-float img {
+  width: 30px;
+  height: 30px;
+}
+
+    
+  </style>
+  
+<!-- FLOATING TELEGRAM -->
+<a href="https://t.me/mrzyb_movie" 
+   target="_blank" 
+   class="telegram-float">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" 
+       alt="Telegram" width="40">
+</a>
+
+  
+</body>
+</html>
